@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Petshop Gerenciador</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="~/js/tailwind.config.js" asp-append-version="true"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Alatsi&family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-vibrant-orange selection:text-on-vibrant-orange">
+
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-subtle shadow-md">
+        <div class="max-w-7xl mx-auto px-page-margin md:px-12 py-4 flex items-center justify-between gap-4">
+            <a asp-controller="Home" asp-action="Index" class="flex items-center gap-3 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-vibrant-orange rounded-DEFAULT min-w-0">
+                <span class="inline-flex items-center justify-center w-10 h-10 md:w-11 md:h-11 rounded-full bg-vibrant-orange text-on-vibrant-orange transition-transform duration-state-change group-hover:scale-105 shrink-0 shadow-md">
+                    <span class="material-symbols-outlined icon-filled" aria-hidden="true">pets</span>
+                </span>
+                <div class="flex flex-col min-w-0">
+                    <span class="font-headline text-title-lg text-pure-white leading-tight">Petshop Gerenciador</span>
+                    <span class="font-label text-label-sm text-muted-text hidden sm:block">Banho, clínica & loja</span>
+                </div>
+            </a>
+
+            <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-6">
+                <a asp-controller="Home" asp-action="Index" class="font-label text-label-lg text-pure-white hover:text-accent-soft transition-colors duration-state-change">Início</a>
+                <a asp-controller="Agendamentos" asp-action="Index" class="font-label text-label-lg text-pure-white hover:text-accent-soft transition-colors duration-state-change">Agenda</a>
+                <a asp-controller="Profissionais" asp-action="Index" class="font-label text-label-lg text-pure-white hover:text-accent-soft transition-colors duration-state-change">Equipe</a>
+                <a asp-controller="Atendimentos" asp-action="Index" class="font-label text-label-lg text-pure-white hover:text-accent-soft transition-colors duration-state-change">Histórico</a>
+                <details class="nav-dropdown">
+                    <summary class="nav-menu-trigger font-label text-label-lg text-pure-white">
+                        Cadastros
+                        <span class="material-symbols-outlined nav-menu-chevron" aria-hidden="true">expand_more</span>
+                    </summary>
+                    <div class="nav-dropdown-menu" aria-label="Opções de cadastro">
+                        <a asp-controller="Tutores" asp-action="Index" class="nav-dropdown-link"><span class="material-symbols-outlined" aria-hidden="true">person</span>Tutores</a>
+                        <a asp-controller="Animais" asp-action="Index" class="nav-dropdown-link"><span class="material-symbols-outlined" aria-hidden="true">pets</span>Animais</a>
+                        <a asp-controller="Servicos" asp-action="Index" class="nav-dropdown-link"><span class="material-symbols-outlined" aria-hidden="true">medical_services</span>Serviços</a>
+                    </div>
+                </details>
+            </nav>
+
+            <div class="flex items-center gap-3 shrink-0">
+                <button type="button" id="mobile-menu-toggle" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-outline text-pure-white hover:border-vibrant-orange hover:text-accent-soft transition-colors" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu">
+                    <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+                </button>
+                <a asp-controller="Agendamentos" asp-action="Novo" class="inline-flex items-center justify-center gap-2 px-5 md:px-6 py-2.5 rounded-full bg-vibrant-orange text-on-vibrant-orange font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-accent-soft active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pure-white shrink-0 shadow-md">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+                    <span>Agendar</span>
+                </a>
+            </div>
+        </div>
+        <nav id="mobile-menu" aria-label="Navegação mobile" class="mobile-menu hidden lg:hidden border-t border-outline-subtle bg-surface-deep px-page-margin py-4">
+            <div class="max-w-7xl mx-auto flex flex-col gap-4">
+                <div class="mobile-nav-group">
+                    <span class="mobile-nav-group-title">Operação</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <a asp-controller="Home" asp-action="Index" class="mobile-nav-link">Início</a>
+                <a asp-controller="Agendamentos" asp-action="Index" class="mobile-nav-link">Agenda</a>
+                <a asp-controller="Profissionais" asp-action="Index" class="mobile-nav-link">Equipe</a>
+                <a asp-controller="Atendimentos" asp-action="Index" class="mobile-nav-link">Histórico</a>
+                    </div>
+                </div>
+                <div class="mobile-nav-group">
+                    <span class="mobile-nav-group-title">Cadastros</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <a asp-controller="Tutores" asp-action="Index" class="mobile-nav-link">Tutores</a>
+                        <a asp-controller="Animais" asp-action="Index" class="mobile-nav-link">Animais</a>
+                        <a asp-controller="Servicos" asp-action="Index" class="mobile-nav-link">Serviços</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="topo" class="flex-1">
+        @RenderBody()
+    </main>
+
+    <footer class="bg-surface-deep border-t border-outline-subtle py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-page-margin md:px-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            <div class="md:col-span-5 flex flex-col gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-vibrant-orange text-on-vibrant-orange">
+                        <span class="material-symbols-outlined text-title-lg icon-filled" aria-hidden="true">pets</span>
+                    </span>
+                    <span class="font-headline text-title-lg text-pure-white">Petshop Gerenciador</span>
+                </div>
+                <p class="font-body text-body-md text-muted-text max-w-sm">
+                    Banho e tosa sem gaiolas, clínica veterinária e loja completa para cães e gatos.
+                </p>
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+                <span class="font-title text-title-md text-pure-white">Horário & Endereço</span>
+                <span class="font-body text-body-md text-muted-text">Av. dos Pinheiros, 840 — Jardins</span>
+                <span class="font-mono text-mono-md text-accent-soft tabular-nums">Seg a Dom • 08h00 – 20h00</span>
+            </div>
+
+            <div class="md:col-span-3 flex flex-col gap-2">
+                <span class="font-title text-title-md text-pure-white">Atendimento</span>
+                <a asp-controller="Agendamentos" asp-action="Novo" class="font-body text-body-md text-muted-text hover:text-pure-white transition-colors duration-state-change">Agendamento online</a>
+                <span class="font-mono text-mono-md text-pure-white tabular-nums">(11) 99420-1800</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

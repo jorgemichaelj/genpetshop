@@ -1,0 +1,132 @@
+@model List<petshop.Models.Agendamento>
+@{
+    ViewData["Title"] = "Agendamentos";
+}
+
+<section class="page-shell">
+    <div class="content-card list-page">
+        @if (TempData["Erro"] is string erro)
+        {
+            <div class="page-alert" role="alert">@erro</div>
+        }
+        <div class="page-header">
+            <div class="page-heading">
+                <h1 class="page-title">
+                    <span class="material-symbols-outlined text-vibrant-orange text-3xl">calendar_month</span>
+                    Agendamentos de Atendimentos
+                </h1>
+                <p class="page-subtitle">Gerencie a fila de horários e os atendimentos com a equipe.</p>
+            </div>
+            <a asp-action="Novo" class="btn-primary-app">
+                    <span class="material-symbols-outlined">add</span>
+                    <span>Novo Agendamento</span>
+                </a>
+        </div>
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="empty-state">
+                <span class="material-symbols-outlined text-5xl mb-3 text-outline">event_busy</span>
+                <p class="text-body-lg">Nenhum atendimento agendado no momento.</p>
+                <a asp-action="Novo" class="text-accent-soft hover:underline font-label mt-2 inline-block">Clique aqui para agendar um atendimento</a>
+            </div>
+        }
+        else
+        {
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Pet / Tutor</th>
+                            <th>Serviço</th>
+                            <th>Profissional</th>
+                            <th>Data & Hora</th>
+                            <th>Status</th>
+                            <th class="text-center">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody >
+                        @foreach (var agendamento in Model)
+                        {
+                        <tr>
+                                <td class="font-mono text-sm text-muted-text">#@agendamento.Id.ToString("D3")</td>
+                                <td >
+                                    <div class="font-semibold text-pure-white">@agendamento.Animal?.Nome</div>
+                                    <div class="text-xs text-muted-text">Tutor: @(agendamento.Animal?.Tutor?.Nome ?? "N/A")</div>
+                                </td>
+                                <td >
+                                    <div class="text-pure-white font-medium">@agendamento.Servico?.Nome</div>
+                                    <div class="text-xs text-accent-soft font-mono">R$ @(agendamento.Servico?.Preco.ToString("N2") ?? "0,00")</div>
+                                </td>
+                                <td class="text-muted-text">@(agendamento.Profissional?.Nome ?? "N/A")</td>
+                                <td class="font-mono text-sm text-pure-white">
+                                    @agendamento.DataHora.ToString("dd/MM/yyyy • HH:mm")
+                                </td>
+                                <td >
+                                    @if (agendamento.Status == "Agendado")
+                                    {
+                                        <span class="status-badge status-badge--scheduled">
+                                            <span class="status-dot status-dot--pulse"></span> Agendado
+                                        </span>
+                                    }
+                                    else if (agendamento.Status == "Confirmado")
+                                    {
+                                        <span class="status-badge status-badge--confirmed">
+                                            <span class="status-dot"></span> Confirmado
+                                        </span>
+                                    }
+                                    else if (agendamento.Status == "Concluido")
+                                    {
+                                        <span class="status-badge status-badge--complete">
+                                            <span class="status-dot"></span> Concluído
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-badge status-badge--cancelled">
+                                            @agendamento.Status
+                                        </span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <div class="flex items-center justify-center gap-2">
+                                        @if (agendamento.Status == "Agendado")
+                                        {
+                                            <form asp-action="AtualizarStatus" method="post" class="inline">
+                                                <input type="hidden" name="id" value="@agendamento.Id" />
+                                                <input type="hidden" name="status" value="Confirmado" />
+                                                <button type="submit" title="Confirmar presença" class="icon-action icon-action--confirm">
+                                                    <span class="material-symbols-outlined text-sm">check</span>
+                                                </button>
+                                            </form>
+                                        }
+
+                                        @if (agendamento.Status == "Confirmado")
+                                        {
+                                            <a asp-controller="Atendimentos" asp-action="Registrar" asp-route-agendamentoId="@agendamento.Id" title="Registrar atendimento finalizado" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-vibrant-orange text-on-vibrant-orange text-xs font-bold hover:bg-accent-soft transition-colors shadow">
+                                                <span class="material-symbols-outlined text-sm">done_all</span> Realizar
+                                            </a>
+                                        }
+
+                                        @if (agendamento.Status != "Concluido" && agendamento.Status != "Cancelado")
+                                        {
+                                            <form asp-action="AtualizarStatus" method="post" class="inline" onsubmit="return confirm('Deseja realmente cancelar este agendamento?');">
+                                                <input type="hidden" name="id" value="@agendamento.Id" />
+                                                <input type="hidden" name="status" value="Cancelado" />
+                                                <button type="submit" title="Cancelar agendamento" class="icon-action icon-action--cancel">
+                                                    <span class="material-symbols-outlined text-sm">close</span>
+                                                </button>
+                                            </form>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-footer">Total: @Model.Count agendamentos registrados</p>
+        }
+    </div>
+</section>

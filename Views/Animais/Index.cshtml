@@ -1,0 +1,82 @@
+@model List<petshop.Models.Animal>
+@{
+    ViewData["Title"] = "Animais";
+}
+
+<section class="page-shell">
+    @if (TempData["Erro"] is string erro)
+    {
+        <div class="page-alert" role="alert">@erro</div>
+    }
+    <div class="content-card list-page">
+        <div class="page-header">
+            <div class="page-heading">
+                <h1 class="page-title">
+                    <span class="material-symbols-outlined text-vibrant-orange text-3xl">pets</span>
+                    Animais Cadastrados
+                </h1>
+                <p class="page-subtitle">Lista de pets cadastrados vinculados aos tutores.</p>
+            </div>
+            <a asp-action="Novo" class="btn-primary-app">
+                    <span class="material-symbols-outlined">add</span>
+                    <span>Novo Animal</span>
+                </a>
+        </div>
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="empty-state">
+                <span class="material-symbols-outlined text-5xl mb-3 text-outline">cruelty_free</span>
+                <p class="text-body-lg">Nenhum animal cadastrado até o momento.</p>
+                <a asp-action="Novo" class="text-accent-soft hover:underline font-label mt-2 inline-block">Clique aqui para cadastrar o primeiro pet</a>
+            </div>
+        }
+        else
+        {
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nome do Pet</th>
+                            <th>Espécie</th>
+                            <th>Raça</th>
+                            <th>Porte</th>
+                            <th>Tutor Responsável</th>
+                            <th>Contato Tutor</th>
+                            <th class="text-right">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody >
+                        @foreach (var animal in Model)
+                        {
+                        <tr>
+                                <td class="font-semibold text-pure-white flex items-center gap-2">
+                                    <span class="w-8 h-8 rounded-full bg-vibrant-orange/20 text-vibrant-orange flex items-center justify-center font-bold text-sm">
+                                        @(animal.Nome.Substring(0, 1).ToUpper())
+                                    </span>
+                                    @animal.Nome
+                                </td>
+                                <td class="text-muted-text">@animal.Especie</td>
+                                <td class="text-muted-text">@(string.IsNullOrEmpty(animal.Raca) ? "SRD" : animal.Raca)</td>
+                                <td class="text-muted-text">
+                                    <span class="px-2.5 py-1 rounded-full bg-surface-deep text-accent-tint text-xs font-semibold">
+                                        @(string.IsNullOrEmpty(animal.Porte) ? "Médio" : animal.Porte)
+                                    </span>
+                                </td>
+                                <td class="font-semibold text-pure-white">@(animal.Tutor?.Nome ?? "Sem tutor")</td>
+                                <td class="text-muted-text font-mono text-sm">@(animal.Tutor?.Telefone ?? "-")</td>
+                                <td class="text-right whitespace-nowrap">
+                                    <a asp-action="Editar" asp-route-id="@animal.Id" class="text-accent-soft hover:underline">Editar</a>
+                                    <form asp-action="Excluir" asp-route-id="@animal.Id" method="post" class="inline" onsubmit="return confirm('Apagar este animal?')">
+                                        <button class="ml-3 text-error hover:underline" type="submit">Apagar</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-footer">Total: @Model.Count animais cadastrados</p>
+        }
+    </div>
+</section>

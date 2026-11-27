@@ -1,0 +1,62 @@
+@model List<petshop.Models.Profissional>
+@{
+    ViewData["Title"] = "Profissionais";
+}
+
+<section class="page-shell">
+    @if (TempData["Erro"] is string erro)
+    {
+        <div class="page-alert" role="alert">@erro</div>
+    }
+    <div class="content-card list-page">
+        <div class="page-header">
+            <div class="page-heading">
+                <h1 class="page-title">
+                    <span class="material-symbols-outlined text-vibrant-orange text-3xl">badge</span>
+                    Equipe de Profissionais
+                </h1>
+                <p class="page-subtitle">Veterinários, tosadores e cuidadores responsáveis pelos atendimentos.</p>
+            </div>
+            <a asp-action="Novo" class="btn-primary-app">
+                    <span class="material-symbols-outlined">add</span>
+                    <span>Novo Profissional</span>
+                </a>
+        </div>
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="empty-state">
+                <span class="material-symbols-outlined text-5xl mb-3 text-outline">engineering</span>
+                <p class="text-body-lg">Nenhum profissional cadastrado até o momento.</p>
+                <a asp-action="Novo" class="text-accent-soft hover:underline font-label mt-2 inline-block">Clique aqui para cadastrar o primeiro profissional</a>
+            </div>
+        }
+        else
+        {
+            <div class="entity-grid">
+                @foreach (var prof in Model)
+                {
+                    <div class="entity-card entity-card--person">
+                        <div class="entity-avatar">
+                            @(prof.Nome.Substring(0, 1).ToUpper())
+                        </div>
+                        <div class="entity-info">
+                            <h3 class="entity-title">@prof.Nome</h3>
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-surface-deep text-accent-tint text-xs font-semibold mt-1">
+                                @(string.IsNullOrEmpty(prof.Especialidade) ? "Cuidador Geral" : prof.Especialidade)
+                            </span>
+                            <p class="font-body text-body-md text-muted-text text-sm mt-1">@(string.IsNullOrEmpty(prof.Telefone) ? "Sem contato direto" : prof.Telefone)</p>
+                        </div>
+                        <div class="entity-actions">
+                            <a asp-action="Editar" asp-route-id="@prof.Id" class="text-accent-soft hover:underline">Editar</a>
+                            <form asp-action="Excluir" asp-route-id="@prof.Id" method="post" onsubmit="return confirm('Apagar este profissional?')">
+                                <button class="text-error hover:underline" type="submit">Apagar</button>
+                            </form>
+                        </div>
+                    </div>
+                }
+            </div>
+            <p class="table-footer">Total: @Model.Count profissionais na equipe</p>
+        }
+    </div>
+</section>

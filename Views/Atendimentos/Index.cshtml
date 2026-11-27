@@ -1,0 +1,77 @@
+@model List<petshop.Models.Atendimento>
+@{
+    ViewData["Title"] = "Histórico de Atendimentos";
+}
+
+<section class="page-shell">
+    <div class="content-card list-page">
+        <div class="page-header">
+            <div class="page-heading">
+                <h1 class="page-title">
+                    <span class="material-symbols-outlined text-vibrant-orange text-3xl">history</span>
+                    Histórico de Atendimentos Realizados
+                </h1>
+                <p class="page-subtitle">Registro completo dos procedimentos concluídos no pet shop.</p>
+            </div>
+            <a asp-action="Registrar" class="btn-primary-app">
+                    <span class="material-symbols-outlined">add_task</span>
+                    <span>Registrar Atendimento</span>
+                </a>
+        </div>
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="empty-state">
+                <span class="material-symbols-outlined text-5xl mb-3 text-outline">assignment_late</span>
+                <p class="text-body-lg">Nenhum atendimento realizado registrado ainda.</p>
+                <a asp-action="Registrar" class="text-accent-soft hover:underline font-label mt-2 inline-block">Clique aqui para registrar o primeiro atendimento</a>
+            </div>
+        }
+        else
+        {
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th># Atend.</th>
+                            <th>Data Realização</th>
+                            <th>Pet / Tutor</th>
+                            <th>Serviço</th>
+                            <th>Profissional</th>
+                            <th>Descrição do Procedimento</th>
+                            <th class="text-right">Valor Cobrado</th>
+                        </tr>
+                    </thead>
+                    <tbody >
+                        @foreach (var item in Model)
+                        {
+                        <tr>
+                                <td class="font-mono text-sm text-muted-text">#@item.Id.ToString("D3")</td>
+                                <td class="font-mono text-sm text-pure-white">
+                                    @item.DataRealizacao.ToString("dd/MM/yyyy • HH:mm")
+                                </td>
+                                <td >
+                                    <div class="font-semibold text-pure-white">@item.Agendamento?.Animal?.Nome</div>
+                                    <div class="text-xs text-muted-text">Tutor: @(item.Agendamento?.Animal?.Tutor?.Nome ?? "N/A")</div>
+                                </td>
+                                <td class="font-medium text-pure-white">
+                                    @item.Agendamento?.Servico?.Nome
+                                </td>
+                                <td class="text-muted-text">
+                                    @(item.Agendamento?.Profissional?.Nome ?? "N/A")
+                                </td>
+                                <td class="text-muted-text max-w-xs truncate" title="@item.Descricao">
+                                    @item.Descricao
+                                </td>
+                                <td class="text-right font-mono font-bold text-accent-soft">
+                                    R$ @item.ValorCobrado.ToString("N2")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-footer">Total: @Model.Count atendimentos concluídos no histórico</p>
+        }
+    </div>
+</section>

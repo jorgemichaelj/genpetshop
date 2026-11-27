@@ -1,0 +1,71 @@
+@model petshop.ViewModels.NovoAgendamentoViewModel
+@{
+    ViewData["Title"] = "Novo Agendamento";
+}
+
+<section class="form-page">
+    <div class="form-card">
+        <div class="form-heading">
+            <h1 class="form-title">
+                <span class="material-symbols-outlined text-vibrant-orange text-3xl">event_available</span>
+                Agendar Novo Atendimento
+            </h1>
+            <p class="form-description">Selecione o pet, serviço, profissional e o horário desejado.</p>
+        </div>
+
+        <form asp-action="Novo" method="post" class="form-layout">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="form-field">
+                <label asp-for="AnimalId" class="form-label"></label>
+                <select asp-for="AnimalId" asp-items="Model.Animais" class="form-control">
+                    <option value="">-- Selecione o animal --</option>
+                </select>
+                <span asp-validation-for="AnimalId" class="text-error text-sm font-label"></span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="form-field">
+                    <label asp-for="ServicoId" class="form-label"></label>
+                    <select asp-for="ServicoId" asp-items="Model.Servicos" class="form-control">
+                        <option value="">-- Selecione o serviço --</option>
+                    </select>
+                    <span asp-validation-for="ServicoId" class="text-error text-sm font-label"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="ProfissionalId" class="form-label"></label>
+                    <select asp-for="ProfissionalId" asp-items="Model.Profissionais" class="form-control">
+                        <option value="">-- Selecione o profissional --</option>
+                    </select>
+                    <span asp-validation-for="ProfissionalId" class="text-error text-sm font-label"></span>
+                </div>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="DataHora" class="form-label"></label>
+                <input asp-for="DataHora" type="datetime-local" class="form-control" />
+                <span class="text-muted-text text-xs">A data e hora devem ser futuras. Um profissional não pode ter dois agendamentos no mesmo horário.</span>
+                <span asp-validation-for="DataHora" class="text-error text-sm font-label"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="Observacoes" class="form-label"></label>
+                <textarea asp-for="Observacoes" rows="3" placeholder="Ex: Animal assustado com secador; pele sensível..." class="form-control"></textarea>
+                <span asp-validation-for="Observacoes" class="text-error text-sm font-label"></span>
+            </div>
+
+            <div class="form-actions">
+                <a asp-action="Index" class="button-secondary">Cancelar</a>
+                <button type="submit" class="button-primary">
+                    <span class="material-symbols-outlined">event_available</span>
+                    <span>Confirmar Agendamento</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

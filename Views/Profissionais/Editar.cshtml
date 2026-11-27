@@ -1,0 +1,52 @@
+@model petshop.ViewModels.NovoProfissionalViewModel
+@{
+    ViewData["Title"] = "Novo Profissional";
+}
+
+<section class="form-page">
+    <div class="form-card">
+        <div class="form-heading">
+            <h1 class="form-title">
+                <span class="material-symbols-outlined text-vibrant-orange text-3xl">person_add</span>
+                Editar Profissional
+            </h1>
+            <p class="form-description">Cadastre veterinários, tosadores e cuidadores da equipe.</p>
+        </div>
+
+        <form asp-action="Editar" asp-route-id="@ViewBag.Id" method="post" class="form-layout">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="form-field">
+                <label asp-for="Nome" class="form-label"></label>
+                <input asp-for="Nome" placeholder="Ex: Dra. Mariana Costa, Carlos Tosador" class="form-control" />
+                <span asp-validation-for="Nome" class="text-error text-sm font-label"></span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="form-field">
+                    <label asp-for="Especialidade" class="form-label"></label>
+                    <input asp-for="Especialidade" placeholder="Ex: Clínica Geral, Tosa Asiática, Cirurgia" class="form-control" />
+                    <span asp-validation-for="Especialidade" class="text-error text-sm font-label"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="Telefone" class="form-label"></label>
+                    <input asp-for="Telefone" placeholder="(11) 98888-8888" class="form-control" />
+                    <span asp-validation-for="Telefone" class="text-error text-sm font-label"></span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a asp-action="Index" class="button-secondary">Cancelar</a>
+                <button type="submit" class="button-primary">
+                    <span class="material-symbols-outlined">save</span>
+                    <span>Salvar alterações</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

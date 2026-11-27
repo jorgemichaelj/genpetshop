@@ -1,0 +1,75 @@
+@model List<petshop.Models.Tutor>
+@{
+    ViewData["Title"] = "Tutores";
+}
+
+<section class="page-shell">
+    @if (TempData["Erro"] is string erro)
+    {
+        <div class="page-alert" role="alert">@erro</div>
+    }
+    <div class="content-card list-page">
+        <div class="page-header">
+            <div class="page-heading">
+                <h1 class="page-title">
+                    <span class="material-symbols-outlined text-vibrant-orange text-3xl">person</span>
+                    Tutores Cadastrados
+                </h1>
+                <p class="page-subtitle">Gerencie os clientes e responsáveis pelos animais.</p>
+            </div>
+            <a asp-action="Novo" class="btn-primary-app">
+                    <span class="material-symbols-outlined">add</span>
+                    <span>Novo Tutor</span>
+                </a>
+        </div>
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="empty-state">
+                <span class="material-symbols-outlined text-5xl mb-3 text-outline">group_off</span>
+                <p class="text-body-lg">Nenhum tutor cadastrado até o momento.</p>
+                <a asp-action="Novo" class="text-accent-soft hover:underline font-label mt-2 inline-block">Clique aqui para cadastrar o primeiro tutor</a>
+            </div>
+        }
+        else
+        {
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Telefone</th>
+                            <th>E-mail</th>
+                            <th>CPF</th>
+                            <th class="text-center">Pets</th>
+                            <th class="text-right">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody >
+                        @foreach (var tutor in Model)
+                        {
+                        <tr>
+                                <td class="font-semibold text-pure-white">@tutor.Nome</td>
+                                <td class="text-muted-text">@tutor.Telefone</td>
+                                <td class="text-muted-text">@tutor.Email</td>
+                                <td class="text-muted-text">@tutor.CPF</td>
+                                <td class="text-center">
+                                    <span class="inline-block px-3 py-1 rounded-full bg-surface-deep text-accent-soft font-mono font-bold text-sm">
+                                        @(tutor.Animais?.Count ?? 0)
+                                    </span>
+                                </td>
+                                <td class="text-right whitespace-nowrap">
+                                    <a asp-action="Editar" asp-route-id="@tutor.Id" class="text-accent-soft hover:underline">Editar</a>
+                                    <form asp-action="Excluir" asp-route-id="@tutor.Id" method="post" class="inline" onsubmit="return confirm('Apagar este tutor?')">
+                                        <button class="text-error hover:underline" type="submit">Apagar</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-footer">Total: @Model.Count tutores cadastrados</p>
+        }
+    </div>
+</section>

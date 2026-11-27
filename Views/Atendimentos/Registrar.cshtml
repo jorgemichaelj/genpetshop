@@ -1,0 +1,53 @@
+@model petshop.ViewModels.NovoAtendimentoViewModel
+@{
+    ViewData["Title"] = "Registrar Atendimento";
+}
+
+<section class="form-page">
+    <div class="form-card">
+        <div class="form-heading">
+            <h1 class="form-title">
+                <span class="material-symbols-outlined text-vibrant-orange text-3xl">task_alt</span>
+                Registrar Serviço Realizado
+            </h1>
+            <p class="form-description">Conclua o atendimento do agendamento e registre o histórico financeiro e clínico.</p>
+        </div>
+
+        <form asp-action="Registrar" method="post" class="form-layout">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="form-field">
+                <label asp-for="AgendamentoId" class="form-label"></label>
+                <select asp-for="AgendamentoId" asp-items="Model.Agendamentos" class="form-control">
+                    <option value="">-- Selecione o agendamento a ser concluído --</option>
+                </select>
+                <span class="text-muted-text text-xs">Apenas agendamentos em andamento ou confirmados podem ser registrados como concluídos.</span>
+                <span asp-validation-for="AgendamentoId" class="text-error text-sm font-label"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="ValorCobrado" class="form-label"></label>
+                <input asp-for="ValorCobrado" type="number" step="0.01" placeholder="0,00" class="form-control" />
+                <span asp-validation-for="ValorCobrado" class="text-error text-sm font-label"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="Descricao" class="form-label"></label>
+                <textarea asp-for="Descricao" rows="4" placeholder="Descreva o procedimento realizado, medicamentos aplicados, reações do animal ou observações clínicas..." class="form-control"></textarea>
+                <span asp-validation-for="Descricao" class="text-error text-sm font-label"></span>
+            </div>
+
+            <div class="form-actions">
+                <a asp-action="Index" class="button-secondary">Cancelar</a>
+                <button type="submit" class="button-primary">
+                    <span class="material-symbols-outlined">check_circle</span>
+                    <span>Concluir e Salvar Atendimento</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
