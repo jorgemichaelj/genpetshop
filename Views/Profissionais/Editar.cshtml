@@ -22,14 +22,14 @@
                 <span asp-validation-for="Nome" class="text-error text-sm font-label"></span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div class="form-field">
+            <div class="row g-3">
+                <div class="form-field col-md-6">
                     <label asp-for="Especialidade" class="form-label"></label>
                     <input asp-for="Especialidade" placeholder="Ex: Clínica Geral, Tosa Asiática, Cirurgia" class="form-control" />
                     <span asp-validation-for="Especialidade" class="text-error text-sm font-label"></span>
                 </div>
 
-                <div class="form-field">
+                <div class="form-field col-md-6">
                     <label asp-for="Telefone" class="form-label"></label>
                     <input asp-for="Telefone" placeholder="(11) 98888-8888" class="form-control" />
                     <span asp-validation-for="Telefone" class="text-error text-sm font-label"></span>
@@ -37,8 +37,8 @@
             </div>
 
             <div class="form-actions">
-                <a asp-action="Index" class="button-secondary">Cancelar</a>
-                <button type="submit" class="button-primary">
+                <a asp-action="Index" class="btn btn-outline-light button-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-primary button-primary">
                     <span class="material-symbols-outlined">save</span>
                     <span>Salvar alterações</span>
                 </button>

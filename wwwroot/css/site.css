@@ -152,6 +152,7 @@ table { min-width: 680px; }
 
 .form-layout input.form-control,
 .form-layout select.form-control,
+.form-layout select.form-select,
 .form-layout textarea.form-control {
   border: 1px solid #3c56bd;
   background-color: #001355;
@@ -165,6 +166,7 @@ table { min-width: 680px; }
 
 .form-layout input.form-control:focus,
 .form-layout select.form-control:focus,
+.form-layout select.form-select:focus,
 .form-layout textarea.form-control:focus {
   border-color: var(--accent-detail);
   outline: 2px solid rgba(253, 112, 28, 0.35);
@@ -762,3 +764,7 @@ body {
     font-size: 0.75rem;
   }
 }
+
+.form-layout select.form-select { background-color: #001355; color: #fff; border: 1px solid #3c56bd; color-scheme: dark; }
+
+.form-layout select.form-select:focus { border-color: var(--accent-detail); box-shadow: 0 0 0 1px rgba(253, 112, 28, 0.25); }

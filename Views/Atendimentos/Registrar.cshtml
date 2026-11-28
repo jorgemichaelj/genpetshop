@@ -18,7 +18,7 @@
 
             <div class="form-field">
                 <label asp-for="AgendamentoId" class="form-label"></label>
-                <select asp-for="AgendamentoId" asp-items="Model.Agendamentos" class="form-control">
+                <select asp-for="AgendamentoId" asp-items="Model.Agendamentos" class="form-select">
                     <option value="">-- Selecione o agendamento a ser concluído --</option>
                 </select>
                 <span class="text-muted-text text-xs">Apenas agendamentos em andamento ou confirmados podem ser registrados como concluídos.</span>
@@ -38,8 +38,8 @@
             </div>
 
             <div class="form-actions">
-                <a asp-action="Index" class="button-secondary">Cancelar</a>
-                <button type="submit" class="button-primary">
+                <a asp-action="Index" class="btn btn-outline-light button-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-primary button-primary">
                     <span class="material-symbols-outlined">check_circle</span>
                     <span>Concluir e Salvar Atendimento</span>
                 </button>

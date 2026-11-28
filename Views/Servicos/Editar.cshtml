@@ -22,14 +22,14 @@
                 <span asp-validation-for="Nome" class="text-error text-sm font-label"></span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div class="form-field">
+            <div class="row g-3">
+                <div class="form-field col-md-6">
                     <label asp-for="Preco" class="form-label"></label>
                     <input asp-for="Preco" type="number" step="0.01" placeholder="0,00" class="form-control" />
                     <span asp-validation-for="Preco" class="text-error text-sm font-label"></span>
                 </div>
 
-                <div class="form-field">
+                <div class="form-field col-md-6">
                     <label asp-for="DuracaoMinutos" class="form-label"></label>
                     <input asp-for="DuracaoMinutos" type="number" placeholder="Ex: 60" class="form-control" />
                     <span asp-validation-for="DuracaoMinutos" class="text-error text-sm font-label"></span>
@@ -43,8 +43,8 @@
             </div>
 
             <div class="form-actions">
-                <a asp-action="Index" class="button-secondary">Cancelar</a>
-                <button type="submit" class="button-primary">
+                <a asp-action="Index" class="btn btn-outline-light button-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-primary button-primary">
                     <span class="material-symbols-outlined">save</span>
                     <span>Salvar alterações</span>
                 </button>

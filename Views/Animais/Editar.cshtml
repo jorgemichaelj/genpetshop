@@ -18,22 +18,22 @@
 
             <div class="form-field">
                 <label asp-for="TutorId" class="form-label"></label>
-                <select asp-for="TutorId" asp-items="Model.Tutores" class="form-control">
+                <select asp-for="TutorId" asp-items="Model.Tutores" class="form-select">
                     <option value="">-- Selecione o tutor --</option>
                 </select>
                 <span asp-validation-for="TutorId" class="text-error text-sm font-label"></span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div class="form-field">
+            <div class="row g-3">
+                <div class="form-field col-md-6">
                     <label asp-for="Nome" class="form-label"></label>
                     <input asp-for="Nome" placeholder="Ex: Thor, Pipoca" class="form-control" />
                     <span asp-validation-for="Nome" class="text-error text-sm font-label"></span>
                 </div>
 
-                <div class="form-field">
+                <div class="form-field col-md-6">
                     <label asp-for="Especie" class="form-label"></label>
-                    <select asp-for="Especie" class="form-control">
+                    <select asp-for="Especie" class="form-select">
                         <option value="">-- Selecione a espécie --</option>
                         <option value="Cachorro">Cachorro</option>
                         <option value="Gato">Gato</option>
@@ -44,16 +44,16 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div class="form-field">
+            <div class="row g-3">
+                <div class="form-field col-md-4">
                     <label asp-for="Raca" class="form-label"></label>
                     <input asp-for="Raca" placeholder="Ex: Golden, Siamês" class="form-control" />
                     <span asp-validation-for="Raca" class="text-error text-sm font-label"></span>
                 </div>
 
-                <div class="form-field">
+                <div class="form-field col-md-4">
                     <label asp-for="Porte" class="form-label"></label>
-                    <select asp-for="Porte" class="form-control">
+                    <select asp-for="Porte" class="form-select">
                         <option value="Pequeno">Pequeno</option>
                         <option value="Médio" selected>Médio</option>
                         <option value="Grande">Grande</option>
@@ -61,7 +61,7 @@
                     <span asp-validation-for="Porte" class="text-error text-sm font-label"></span>
                 </div>
 
-                <div class="form-field">
+                <div class="form-field col-md-4">
                     <label asp-for="DataNascimento" class="form-label"></label>
                     <input asp-for="DataNascimento" type="date" class="form-control" />
                     <span asp-validation-for="DataNascimento" class="text-error text-sm font-label"></span>
@@ -69,8 +69,8 @@
             </div>
 
             <div class="form-actions">
-                <a asp-action="Index" class="button-secondary">Cancelar</a>
-                <button type="submit" class="button-primary">
+                <a asp-action="Index" class="btn btn-outline-light button-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-primary button-primary">
                     <span class="material-symbols-outlined">save</span>
                     <span>Salvar alterações</span>
                 </button>
